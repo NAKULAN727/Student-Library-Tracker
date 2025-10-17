@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Book</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 50px;
+        }
+        form {
+            max-width: 400px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+        button:hover { background: #218838; }
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h2>Add New Book</h2>
+    <form th:action="@{/booksweb/save}" th:object="${book}" method="post">
+        <label>Title:</label>
+        <input type="text" th:field="*{title}" placeholder="Enter book title" required>
+
+        <label>Author:</label>
+        <input type="text" th:field="*{author}" placeholder="Enter author name" required>
+
+        <label>Borrowed By:</label>
+        <input type="text" th:field="*{borrowedBy}" placeholder="Enter borrower name (optional)">
+
+        <label>Status:</label>
+        <select th:field="*{status}" required>
+            <option value="">Select Status</option>
+            <option value="Available">Available</option>
+            <option value="Borrowed">Borrowed</option>
+        </select>
+
+        <button type="submit">Save Book</button>
+        <a th:href="@{/booksweb}">← Back to Book List</a>
+    </form>
+</body>
+</html>

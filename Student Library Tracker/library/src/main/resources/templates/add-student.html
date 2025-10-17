@@ -1,0 +1,75 @@
+<!--
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Student</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 50px;
+        }
+        form {
+            max-width: 400px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+        button:hover { background: #218838; }
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h2>Add New Student</h2>
+    <form th:action="@{/studentsweb/save}" th:object="${student}" method="post">
+        <label>Name:</label>
+        <input type="text" th:field="*{name}" placeholder="Enter name" required>
+
+        <label>Age:</label>
+        <input type="number" th:field="*{age}" placeholder="Enter age" required>
+
+        <label>Email:</label>
+        <input type="email" th:field="*{email}" placeholder="Enter email" required>
+
+        <button type="submit">Save Student</button>
+        <a th:href="@{/studentsweb}">← Back to Student List</a>
+    </form>
+</body>
+</html>
+-->
